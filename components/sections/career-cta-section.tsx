@@ -42,8 +42,8 @@ export function CareerCTASection() {
             />
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-center relative z-10">
-            <div>
+          <div className="relative lg:grid lg:grid-cols-2 gap-8 lg:gap-10 items-center z-10">
+            <div className="relative z-10">
               <motion.div
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-[#f5b041] text-sm font-semibold mb-6"
                 initial={{ opacity: 0, x: -20 }}
@@ -118,16 +118,20 @@ export function CareerCTASection() {
               </motion.div>
             </div>
 
-            {/* Teacher 3D model — drag to rotate 360° */}
+            {/* Teacher 3D model — behind text on mobile, side-by-side on desktop */}
             <motion.div
-              className="flex justify-center lg:justify-end"
+              className="
+                absolute right-0 top-1/2 -translate-y-1/2 w-[55%] opacity-20 pointer-events-none
+                lg:relative lg:inset-auto lg:translate-y-0 lg:w-auto lg:opacity-100 lg:pointer-events-auto
+                flex justify-center lg:justify-end
+              "
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.4 }}
             >
               <ModelViewer
-                className="w-full max-w-[400px] h-[340px] sm:h-[420px] lg:h-[460px] drop-shadow-[0_20px_40px_rgba(245,176,65,0.25)]"
+                className="w-full max-w-[400px] h-[300px] sm:h-[380px] lg:h-[460px] drop-shadow-[0_20px_40px_rgba(245,176,65,0.25)]"
                 models={[{ src: "/teacher-3d-model.glb", position: [0, 0, 0], scale: 1.8 }]}
                 cameraPosition={[0, 0, 4.2]}
               />
