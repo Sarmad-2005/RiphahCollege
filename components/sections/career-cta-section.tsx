@@ -76,28 +76,27 @@ export function CareerCTASection() {
               </motion.h2>
 
               <motion.p
-                className="text-base sm:text-lg md:text-xl text-slate-400 mb-8"
+                className="hidden sm:block text-base sm:text-lg text-slate-400 mb-6"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.4 }}
               >
                 Join our community of world-class educators, innovators, and leaders.
-                We provide the platform for you to excel and inspire.
               </motion.p>
 
-              <div className="flex flex-wrap gap-6 sm:gap-8 mb-8">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
-                    <GraduationCap className="w-5 h-5 text-[#f5b041]" />
+              <div className="flex flex-wrap gap-4 sm:gap-6 mb-6">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/5 flex items-center justify-center">
+                    <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-[#f5b041]" />
                   </div>
-                  <span className="font-medium text-slate-300">Expert Faculty</span>
+                  <span className="text-sm sm:text-base font-medium text-slate-300">Expert Faculty</span>
                 </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
-                    <Briefcase className="w-5 h-5 text-[#f5b041]" />
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/5 flex items-center justify-center">
+                    <Briefcase className="w-4 h-4 sm:w-5 sm:h-5 text-[#f5b041]" />
                   </div>
-                  <span className="font-medium text-slate-300">Great Benefits</span>
+                  <span className="text-sm sm:text-base font-medium text-slate-300">Great Benefits</span>
                 </div>
               </div>
 
@@ -107,14 +106,14 @@ export function CareerCTASection() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.5 }}
               >
-                <Link href="/faculty#careers" className="block w-full sm:w-auto">
+                <Link href="/faculty#careers">
                   <motion.div
-                    className="group relative flex items-center justify-center gap-3 w-full sm:w-auto sm:inline-flex px-6 sm:px-8 py-4 rounded-2xl bg-gradient-to-r from-[#f5b041] to-[#d68910] text-[#0a1128] font-bold text-base sm:text-lg shadow-[0_15px_40px_rgba(245,176,65,0.3)] no-underline cursor-pointer overflow-hidden"
-                    whileHover={{ scale: 1.05, y: -4 }}
-                    whileTap={{ scale: 0.95 }}
+                    className="group relative inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-[#f5b041] to-[#d68910] text-[#0a1128] font-bold text-sm sm:text-base shadow-[0_8px_24px_rgba(245,176,65,0.3)] cursor-pointer overflow-hidden"
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.97 }}
                   >
                     <span className="relative z-10">Explore Career Opportunities</span>
-                    <ArrowRight className="w-5 h-5 relative z-10 group-hover:translate-x-1.5 transition-transform flex-shrink-0" />
+                    <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform flex-shrink-0" />
                     <motion.div
                       className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full"
                       animate={{ translateX: ["100%", "-100%"] }}
