@@ -9,21 +9,9 @@ export const metadata: Metadata = {
   description: 'Experience the future of education with Riphah International College. Apply now for admissions and explore our world-class programs.',
   keywords: ['riphah', 'college', 'education', 'admissions', 'scholarships', 'campus', 'lahore'],
   icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
+    icon: '/riphahdaska-logo.png',
+    shortcut: '/riphahdaska-logo.png',
+    apple: '/riphahdaska-logo.png',
   },
 }
 
