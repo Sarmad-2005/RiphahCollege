@@ -5,9 +5,34 @@ import { ChatWidgetLoader } from '@/components/chat-widget-loader'
 import './globals.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.riphahcollegedaska.com'),
   title: 'Riphah International College | Shaping Future Leaders',
   description: 'Experience the future of education with Riphah International College. Apply now for admissions and explore our world-class programs.',
-  keywords: ['riphah', 'college', 'education', 'admissions', 'scholarships', 'campus', 'lahore'],
+  keywords: ['riphah', 'college', 'education', 'admissions', 'scholarships', 'campus', 'daska', 'sialkot'],
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    url: 'https://www.riphahcollegedaska.com',
+    siteName: 'Riphah International College Daska',
+    title: 'Riphah International College | Shaping Future Leaders',
+    description: 'Experience the future of education with Riphah International College. Apply now for admissions and explore our world-class programs.',
+    images: [
+      {
+        url: '/riphahdaska-logo.png',
+        width: 1024,
+        height: 1024,
+        alt: 'Riphah International College Daska',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Riphah International College | Shaping Future Leaders',
+    description: 'Experience the future of education with Riphah International College. Apply now for admissions and explore our world-class programs.',
+    images: ['/riphahdaska-logo.png'],
+  },
   icons: {
     icon: '/riphahdaska-logo.png',
     shortcut: '/riphahdaska-logo.png',
