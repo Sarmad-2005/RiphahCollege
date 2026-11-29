@@ -42,8 +42,18 @@ export function CareerCTASection() {
             />
           </div>
 
-          <div className="relative lg:grid lg:grid-cols-2 gap-8 lg:gap-10 items-center z-10">
-            <div className="relative z-10">
+          {/* ── Mobile-only: model floats behind content as faded bg ── */}
+          <div className="lg:hidden absolute inset-0 flex items-center justify-end pointer-events-none opacity-25 z-0">
+            <ModelViewer
+              className="w-[65%] h-full"
+              models={[{ src: "/teacher-3d-model.glb", position: [0, 0, 0], scale: 1.8 }]}
+              cameraPosition={[0, 0, 4.2]}
+            />
+          </div>
+
+          {/* ── Grid: text left, model right (desktop) ── */}
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-center relative z-10">
+            <div>
               <motion.div
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-[#f5b041] text-sm font-semibold mb-6"
                 initial={{ opacity: 0, x: -20 }}
@@ -54,9 +64,9 @@ export function CareerCTASection() {
                 <Sparkles className="w-4 h-4" />
                 <span>Careers at Riphah</span>
               </motion.div>
-              
-              <motion.h2 
-                className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 font-[var(--font-poppins)] leading-[1.1]"
+
+              <motion.h2
+                className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold mb-6 font-[var(--font-poppins)] leading-[1.1]"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -64,18 +74,18 @@ export function CareerCTASection() {
               >
                 Build Your <span className="text-[#f5b041]">Academic Future</span> With Us
               </motion.h2>
-              
-              <motion.p 
-                className="text-lg md:text-xl text-slate-400 max-w-lg mb-8"
+
+              <motion.p
+                className="text-base sm:text-lg md:text-xl text-slate-400 mb-8"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.4 }}
               >
-                Join our community of world-class educators, innovators, and leaders. 
+                Join our community of world-class educators, innovators, and leaders.
                 We provide the platform for you to excel and inspire.
               </motion.p>
-              
+
               <div className="flex flex-wrap gap-6 sm:gap-8 mb-8">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
@@ -91,7 +101,6 @@ export function CareerCTASection() {
                 </div>
               </div>
 
-              {/* CTA button — directly under the text */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -106,8 +115,6 @@ export function CareerCTASection() {
                   >
                     <span className="relative z-10">Explore Career Opportunities</span>
                     <ArrowRight className="w-5 h-5 relative z-10 group-hover:translate-x-1.5 transition-transform" />
-
-                    {/* Button Shine Effect */}
                     <motion.div
                       className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full"
                       animate={{ translateX: ["100%", "-100%"] }}
@@ -118,20 +125,16 @@ export function CareerCTASection() {
               </motion.div>
             </div>
 
-            {/* Teacher 3D model — behind text on mobile, side-by-side on desktop */}
+            {/* Teacher 3D model — desktop only (mobile version is the absolute bg above) */}
             <motion.div
-              className="
-                absolute right-0 top-1/2 -translate-y-1/2 w-[55%] opacity-20 pointer-events-none
-                lg:relative lg:inset-auto lg:translate-y-0 lg:w-auto lg:opacity-100 lg:pointer-events-auto
-                flex justify-center lg:justify-end
-              "
+              className="hidden lg:flex justify-end"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.4 }}
             >
               <ModelViewer
-                className="w-full max-w-[400px] h-[300px] sm:h-[380px] lg:h-[460px] drop-shadow-[0_20px_40px_rgba(245,176,65,0.25)]"
+                className="w-full max-w-[400px] h-[460px] drop-shadow-[0_20px_40px_rgba(245,176,65,0.25)]"
                 models={[{ src: "/teacher-3d-model.glb", position: [0, 0, 0], scale: 1.8 }]}
                 cameraPosition={[0, 0, 4.2]}
               />
