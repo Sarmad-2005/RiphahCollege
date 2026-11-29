@@ -94,8 +94,8 @@ export function AdmissionFormSection({ preselectedProgramId }: { preselectedProg
     switch (step) {
       case 1:
         return (
-          <motion.div key="step1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-6">
-            <div className="flex items-center gap-3 mb-6">
+          <motion.div key="step1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
+            <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-[#1E3A8A]"><User className="w-5 h-5" /></div>
               <h3 className="text-xl font-bold text-[#0a1128]">Personal Information</h3>
             </div>
@@ -133,12 +133,12 @@ export function AdmissionFormSection({ preselectedProgramId }: { preselectedProg
         )
       case 2:
         return (
-          <motion.div key="step2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-6">
-            <div className="flex items-center gap-3 mb-6">
+          <motion.div key="step2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
+            <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-[#7C3AED]"><BookOpen className="w-5 h-5" /></div>
               <h3 className="text-xl font-bold text-[#0a1128]">Academic Background</h3>
             </div>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid md:grid-cols-2 gap-4 md:gap-6">
               <div className="space-y-2 md:col-span-2">
                 <label className="text-sm font-semibold text-slate-700">Last Attended Institution</label>
                 <div className="relative">
@@ -166,12 +166,12 @@ export function AdmissionFormSection({ preselectedProgramId }: { preselectedProg
         )
       case 3:
         return (
-          <motion.div key="step3" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-6">
-            <div className="flex items-center gap-3 mb-6">
+          <motion.div key="step3" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
+            <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-[#F59E0B]"><Users className="w-5 h-5" /></div>
               <h3 className="text-xl font-bold text-[#0a1128]">Guardian & Contact Details</h3>
             </div>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid md:grid-cols-2 gap-4 md:gap-6">
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-slate-700">Guardian Contact Number</label>
                 <div className="relative">
@@ -190,7 +190,7 @@ export function AdmissionFormSection({ preselectedProgramId }: { preselectedProg
                 <label className="text-sm font-semibold text-slate-700">Residential Address</label>
                 <div className="relative">
                   <MapPin className="absolute left-4 top-3.5 w-4 h-4 text-slate-400" />
-                  <textarea value={formData.address} onChange={e => set("address", e.target.value)} className="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-[#F59E0B] focus:bg-white outline-none transition-all text-[#0a1128] min-h-25" placeholder="Full residential address" required />
+                  <textarea value={formData.address} onChange={e => set("address", e.target.value)} className="w-full pl-11 pr-4 py-2.5 rounded-xl bg-slate-50 border-2 border-slate-100 focus:border-[#F59E0B] focus:bg-white outline-none transition-all text-[#0a1128] min-h-20" placeholder="Full residential address" required />
                 </div>
               </div>
             </div>
@@ -217,41 +217,64 @@ export function AdmissionFormSection({ preselectedProgramId }: { preselectedProg
   }
 
   return (
-    <section className="py-20 md:py-32 relative overflow-hidden bg-white">
+    <section className="py-8 md:py-20 lg:py-32 relative overflow-hidden bg-white">
       <div className="absolute inset-0 bg-linear-to-b from-white via-slate-50 to-blue-50/20 pointer-events-none" />
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-4xl mx-auto shadow-2xl rounded-[2.5rem] overflow-hidden bg-white border border-blue-50">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
+        <div className="max-w-4xl mx-auto shadow-2xl rounded-2xl lg:rounded-[2.5rem] overflow-hidden bg-white border border-blue-50">
           <div className="grid lg:grid-cols-5 h-full">
-            {/* Sidebar */}
-            <div className="lg:col-span-2 bg-[#0a1128] p-8 md:p-12 text-white relative overflow-hidden">
+            {/* Sidebar — compact strip on mobile, full panel on desktop */}
+            <div className="lg:col-span-2 bg-[#0a1128] text-white relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
               <div className="absolute bottom-0 left-0 w-64 h-64 bg-indigo-500/10 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl" />
-              <div className="relative z-10">
-                <GraduationCap className="w-12 h-12 text-[#f5b041] mb-6" />
-                <h2 className="text-3xl font-bold mb-4">Join our <span className="text-[#f5b041]">Academic Community</span></h2>
-                <p className="text-slate-400 mb-12">Complete the form to submit your application for the 2026 Academic Session.</p>
-                <div className="space-y-8">
-                  {[
-                    { s: 1, label: "Personal Details", icon: User },
-                    { s: 2, label: "Academics", icon: BookOpen },
-                    { s: 3, label: "Guardian Information", icon: Users },
-                  ].map(item => (
-                    <div key={item.s} className="flex items-center gap-4">
-                      <div className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-all ${step >= item.s ? "bg-[#f5b041] border-[#f5b041] text-[#0a1128]" : "border-white/20 text-white/40"}`}>
-                        <item.icon className="w-5 h-5" />
+              <div className="relative z-10 p-4 sm:p-6 lg:p-12">
+                {/* Mobile: horizontal step pills */}
+                <div className="flex lg:hidden items-center justify-between gap-2 mb-0">
+                  <GraduationCap className="w-7 h-7 text-[#f5b041] shrink-0" />
+                  <div className="flex items-center gap-2 flex-1 justify-end">
+                    {[
+                      { s: 1, label: "Personal", icon: User },
+                      { s: 2, label: "Academics", icon: BookOpen },
+                      { s: 3, label: "Guardian", icon: Users },
+                    ].map((item, i) => (
+                      <div key={item.s} className="flex items-center gap-1">
+                        {i > 0 && <div className={`h-px w-4 sm:w-6 ${step > i ? "bg-[#f5b041]" : "bg-white/20"}`} />}
+                        <div className={`flex items-center gap-1.5 px-2 py-1 rounded-lg text-xs font-semibold transition-all ${step >= item.s ? "bg-[#f5b041] text-[#0a1128]" : "bg-white/10 text-white/40"}`}>
+                          <item.icon className="w-3 h-3" />
+                          <span className="hidden sm:inline">{item.label}</span>
+                          <span className="sm:hidden">{item.s}</span>
+                        </div>
                       </div>
-                      <div className="flex flex-col">
-                        <span className={`text-xs font-semibold ${step >= item.s ? "text-[#f5b041]" : "text-white/40"}`}>Step 0{item.s}</span>
-                        <span className={`font-medium ${step >= item.s ? "text-white" : "text-white/40"}`}>{item.label}</span>
+                    ))}
+                  </div>
+                </div>
+                {/* Desktop: full sidebar */}
+                <div className="hidden lg:block">
+                  <GraduationCap className="w-12 h-12 text-[#f5b041] mb-6" />
+                  <h2 className="text-3xl font-bold mb-4">Join our <span className="text-[#f5b041]">Academic Community</span></h2>
+                  <p className="text-slate-400 mb-12">Complete the form to submit your application for the 2026 Academic Session.</p>
+                  <div className="space-y-8">
+                    {[
+                      { s: 1, label: "Personal Details", icon: User },
+                      { s: 2, label: "Academics", icon: BookOpen },
+                      { s: 3, label: "Guardian Information", icon: Users },
+                    ].map(item => (
+                      <div key={item.s} className="flex items-center gap-4">
+                        <div className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-all ${step >= item.s ? "bg-[#f5b041] border-[#f5b041] text-[#0a1128]" : "border-white/20 text-white/40"}`}>
+                          <item.icon className="w-5 h-5" />
+                        </div>
+                        <div className="flex flex-col">
+                          <span className={`text-xs font-semibold ${step >= item.s ? "text-[#f5b041]" : "text-white/40"}`}>Step 0{item.s}</span>
+                          <span className={`font-medium ${step >= item.s ? "text-white" : "text-white/40"}`}>{item.label}</span>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Form */}
-            <div className="lg:col-span-3 p-8 md:p-12">
+            <div className="lg:col-span-3 p-5 sm:p-8 md:p-12">
               <AnimatePresence mode="wait">
                 {isSubmitted ? (
                   <motion.div key="success" className="h-full flex flex-col items-center justify-center text-center py-12" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
@@ -266,7 +289,7 @@ export function AdmissionFormSection({ preselectedProgramId }: { preselectedProg
                   <form key="form" onSubmit={handleSubmit}>
                     <AnimatePresence mode="wait">{renderStep()}</AnimatePresence>
                     {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
-                    <div className="flex justify-between mt-10 pt-6 border-t border-slate-100">
+                    <div className="flex justify-between mt-6 pt-4 border-t border-slate-100">
                       {step > 1 ? (
                         <button type="button" onClick={prevStep} className="flex items-center gap-2 px-6 py-3 rounded-xl border-2 border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 transition-colors">
                           <ChevronLeft className="w-4 h-4" /> Back

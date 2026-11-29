@@ -66,31 +66,31 @@ export function LeadFormSection() {
   }
 
   return (
-    <section id="contact" className="py-20 md:py-32 relative overflow-hidden bg-white">
+    <section id="contact" className="py-10 md:py-20 lg:py-32 relative overflow-hidden bg-white">
       {/* Background */}
       <div className="absolute inset-0 bg-linear-to-b from-white via-slate-50 to-blue-50/20" />
-      
-      <div className="container mx-auto px-6 relative z-10">
+
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <motion.div
-          className="text-center mb-12"
+          className="text-center mb-6 md:mb-12"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[#F59E0B]/10 text-[#F59E0B] text-sm font-medium mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-[#F59E0B]/10 text-[#F59E0B] text-sm font-medium mb-3">
             Get Started
           </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-[#0a1128]">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-3 text-[#0a1128]">
             Begin Your <span className="gradient-text">Journey</span>
           </h2>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            Take the first step towards your future. Fill out the form below and 
+          <p className="hidden sm:block text-base md:text-lg text-slate-600 max-w-2xl mx-auto">
+            Take the first step towards your future. Fill out the form below and
             our admissions team will get in touch with you.
           </p>
         </motion.div>
-        
-        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+
+        <div className="grid lg:grid-cols-2 gap-6 md:gap-12 max-w-6xl mx-auto">
           {/* Form */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -98,7 +98,7 @@ export function LeadFormSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="bg-white rounded-3xl p-8 relative overflow-hidden shadow-2xl border border-blue-100">
+            <div className="bg-white rounded-3xl p-5 sm:p-8 relative overflow-hidden shadow-2xl border border-blue-100">
               {/* Decorative gradient */}
               <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-[#1E3A8A] via-[#7C3AED] to-[#F59E0B]" />
               
@@ -139,12 +139,12 @@ export function LeadFormSection() {
                   <motion.form
                     key="form"
                     onSubmit={handleSubmit}
-                    className="space-y-6"
+                    className="space-y-4"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                   >
-                    <h3 className="text-xl font-bold mb-6 text-[#0a1128]">Request Information</h3>
+                    <h3 className="text-lg sm:text-xl font-bold mb-4 text-[#0a1128]">Request Information</h3>
                     
                     {/* Name Field */}
                     <div className="relative">
@@ -159,9 +159,9 @@ export function LeadFormSection() {
                           onChange={(e) => handleInputChange("name", e.target.value)}
                           onFocus={() => setFocusedField("name")}
                           onBlur={() => setFocusedField(null)}
-                          className={`w-full pl-12 pr-4 py-3 rounded-xl bg-slate-50 border-2 transition-all outline-none text-[#0a1128] ${
-                            focusedField === "name" 
-                              ? "border-[#1E3A8A] shadow-[0_0_20px_rgba(30,58,138,0.1)]" 
+                          className={`w-full pl-12 pr-4 py-2.5 md:py-3 rounded-xl bg-slate-50 border-2 transition-all outline-none text-[#0a1128] text-sm md:text-base ${
+                            focusedField === "name"
+                              ? "border-[#1E3A8A] shadow-[0_0_20px_rgba(30,58,138,0.1)]"
                               : "border-slate-100"
                           }`}
                           placeholder="Enter your full name"
@@ -183,9 +183,9 @@ export function LeadFormSection() {
                           onChange={(e) => handleInputChange("email", e.target.value)}
                           onFocus={() => setFocusedField("email")}
                           onBlur={() => setFocusedField(null)}
-                          className={`w-full pl-12 pr-4 py-3 rounded-xl bg-slate-50 border-2 transition-all outline-none text-[#0a1128] ${
-                            focusedField === "email" 
-                              ? "border-[#7C3AED] shadow-[0_0_20px_rgba(124,58,237,0.1)]" 
+                          className={`w-full pl-12 pr-4 py-2.5 md:py-3 rounded-xl bg-slate-50 border-2 transition-all outline-none text-[#0a1128] text-sm md:text-base ${
+                            focusedField === "email"
+                              ? "border-[#7C3AED] shadow-[0_0_20px_rgba(124,58,237,0.1)]"
                               : "border-slate-100"
                           }`}
                           placeholder="your@email.com"
@@ -209,7 +209,7 @@ export function LeadFormSection() {
                           onChange={(e) => handleInputChange("phone", formatPhone(e.target.value))}
                           onFocus={() => setFocusedField("phone")}
                           onBlur={() => setFocusedField(null)}
-                          className={`w-full pl-12 pr-4 py-3 rounded-xl bg-slate-50 border-2 transition-all outline-none text-[#0a1128] ${
+                          className={`w-full pl-12 pr-4 py-2.5 md:py-3 rounded-xl bg-slate-50 border-2 transition-all outline-none text-[#0a1128] text-sm md:text-base ${
                             focusedField === "phone"
                               ? "border-[#F59E0B] shadow-[0_0_20px_rgba(245,158,11,0.1)]"
                               : "border-slate-100"
@@ -233,9 +233,9 @@ export function LeadFormSection() {
                           onChange={(e) => handleInputChange("subject", e.target.value)}
                           onFocus={() => setFocusedField("subject")}
                           onBlur={() => setFocusedField(null)}
-                          className={`w-full pl-12 pr-4 py-3 rounded-xl bg-slate-50 border-2 transition-all outline-none text-[#0a1128] ${
-                            focusedField === "subject" 
-                              ? "border-[#10B981] shadow-[0_0_20px_rgba(16,185,129,0.1)]" 
+                          className={`w-full pl-12 pr-4 py-2.5 md:py-3 rounded-xl bg-slate-50 border-2 transition-all outline-none text-[#0a1128] text-sm md:text-base ${
+                            focusedField === "subject"
+                              ? "border-[#10B981] shadow-[0_0_20px_rgba(16,185,129,0.1)]"
                               : "border-slate-100"
                           }`}
                           placeholder="What is your query about?"
@@ -253,7 +253,7 @@ export function LeadFormSection() {
                           onChange={(e) => handleInputChange("message", e.target.value)}
                           onFocus={() => setFocusedField("message")}
                           onBlur={() => setFocusedField(null)}
-                          className={`w-full px-4 py-3 rounded-xl bg-slate-50 border-2 transition-all outline-none text-[#0a1128] min-h-30 ${
+                          className={`w-full px-4 py-2.5 md:py-3 rounded-xl bg-slate-50 border-2 transition-all outline-none text-[#0a1128] text-sm md:text-base min-h-20 md:min-h-28 ${
                             focusedField === "message" 
                               ? "border-[#F59E0B] shadow-[0_0_20px_rgba(245,158,11,0.1)]" 
                               : "border-slate-100"
@@ -303,9 +303,9 @@ export function LeadFormSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h3 className="text-2xl font-bold mb-6 text-[#0a1128]">Contact Information</h3>
-            
-            <div className="space-y-6">
+            <h3 className="text-xl sm:text-2xl font-bold mb-4 md:mb-6 text-[#0a1128]">Contact Information</h3>
+
+            <div className="space-y-4 md:space-y-6">
               <motion.div
                 className="flex items-start gap-4"
                 whileHover={{ x: 5 }}
