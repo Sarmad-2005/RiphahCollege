@@ -107,14 +107,14 @@ export function CareerCTASection() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.5 }}
               >
-                <Link href="/faculty#careers">
+                <Link href="/faculty#careers" className="block w-full sm:w-auto">
                   <motion.div
-                    className="group relative inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#f5b041] to-[#d68910] text-[#0a1128] font-bold text-base sm:text-lg shadow-[0_15px_40px_rgba(245,176,65,0.3)] no-underline cursor-pointer overflow-hidden"
+                    className="group relative flex items-center justify-center gap-3 w-full sm:w-auto sm:inline-flex px-6 sm:px-8 py-4 rounded-2xl bg-gradient-to-r from-[#f5b041] to-[#d68910] text-[#0a1128] font-bold text-base sm:text-lg shadow-[0_15px_40px_rgba(245,176,65,0.3)] no-underline cursor-pointer overflow-hidden"
                     whileHover={{ scale: 1.05, y: -4 }}
                     whileTap={{ scale: 0.95 }}
                   >
                     <span className="relative z-10">Explore Career Opportunities</span>
-                    <ArrowRight className="w-5 h-5 relative z-10 group-hover:translate-x-1.5 transition-transform" />
+                    <ArrowRight className="w-5 h-5 relative z-10 group-hover:translate-x-1.5 transition-transform flex-shrink-0" />
                     <motion.div
                       className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full"
                       animate={{ translateX: ["100%", "-100%"] }}
